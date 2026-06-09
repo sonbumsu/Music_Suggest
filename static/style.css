@@ -1,0 +1,264 @@
+:root {
+    --bg-warm-white: #fcfcfd;   /* 감성적인 웜 화이트 (기계적이지 않고 눈이 편안한 배경) */
+    --bg-pure-white: #ffffff;   /* 카드 및 요소용 순백색 */
+    --text-deep-charcoal: #1e2022; /* 깊이감 있는 고급 차콜 (가독성 최상) */
+    --text-muted-gray: #6e7378;  /* 부드러운 서브 정보용 그레이 */
+    --brand-point: #2b2d42;      /* 클래식하고 단정한 포인트 컬러 */
+}
+
+body {
+    background-color: var(--bg-warm-white);
+    color: var(--text-deep-charcoal);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.3px;
+    margin: 0;
+    padding: 0;
+}
+
+/* ─── 상단 타이틀 영역 ─── */
+.main-header {
+    padding: 60px 0 40px 0;
+}
+
+.main-header h1 {
+    font-weight: 800;
+    font-size: 2.6rem;
+    color: var(--text-deep-charcoal);
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    color: var(--text-muted-gray);
+    font-size: 1.05rem;
+    margin-top: 8px;
+    font-weight: 400;
+}
+
+/* ─── 정돈된 감성 검색 바 ─── */
+.search-box-wrapper {
+    position: relative;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.cyber-input {
+    width: 100%;
+    background-color: var(--bg-pure-white);
+    border: 1px solid #e2e5e9;
+    color: var(--text-deep-charcoal);
+    padding: 18px 140px 18px 28px;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    outline: none;
+    box-shadow: 0 8px 24px rgba(149, 157, 165, 0.05);
+    transition: all 0.25s ease;
+}
+
+.cyber-input:focus {
+    border-color: #a0aec0;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+}
+
+.cyber-btn {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    background-color: var(--brand-point);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 26px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.cyber-btn:hover {
+    background-color: #1d1e2c;
+}
+
+/* ─── 내부 스크롤이 탑재된 자동완성 드롭다운 ─── */
+.cyber-dropdown {
+    position: absolute;
+    top: 108%;
+    left: 0;
+    right: 0;
+    background-color: var(--bg-pure-white);
+    border: 1px solid #e2e5e9;
+    border-radius: 16px;
+    z-index: 1000;
+    display: none;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+
+    /* 💡 결과가 많을 때 레이아웃을 해치지 않고 스크롤할 수 있도록 조절 */
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+/* 스크롤바 디자인을 슬림하고 부드럽게 커스텀 */
+.cyber-dropdown::-webkit-scrollbar {
+    width: 6px;
+}
+.cyber-dropdown::-webkit-scrollbar-track {
+    background: transparent;
+}
+.cyber-dropdown::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+.cyber-dropdown::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.cyber-item {
+    padding: 15px 28px;
+    color: var(--text-deep-charcoal);
+    font-size: 1.05rem;
+    cursor: pointer;
+    border-bottom: 1px solid #f6f8fa;
+    transition: all 0.2s;
+    text-align: left;
+}
+
+.cyber-item:hover {
+    background-color: #f8fafc;
+    padding-left: 34px;
+}
+
+/* ─── 알림 및 안내 ─── */
+.cyber-alert {
+    background-color: #f1f5f9;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    font-weight: 500;
+    font-size: 1rem;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+
+/* ─── 📌 현재 분석 대상 곡 상단 배너 ─── */
+.target-banner {
+    background-color: var(--bg-pure-white);
+    border-radius: 24px;
+    padding: 35px;
+    border: 1px solid #e8ebed;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+}
+
+.artwork-frame img {
+    border-radius: 16px;
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.genre-tag {
+    display: inline-block;
+    font-size: 13px;
+    color: #4a5568;
+    background-color: #edf2f7;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.track-title { font-weight: 800; font-size: 2rem; margin: 5px 0 0 0; color: var(--text-deep-charcoal); }
+.artist-title { color: var(--text-muted-gray); font-weight: 500; font-size: 1.2rem; margin-bottom: 12px; }
+.track-meta { font-size: 1.05rem; color: #4a5568; font-weight: 500; }
+
+/* ─── 🚀 AI 추천 연관 리스트 격자 및 카드 ─── */
+.section-heading {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--text-deep-charcoal);
+    letter-spacing: -0.5px;
+}
+
+.cyber-card {
+    background-color: var(--bg-pure-white);
+    border: 1px solid #eaf0f6;
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.01);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cyber-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+}
+
+.card-artwork img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.card-info h6 {
+    font-size: 1.1rem !important;
+    font-weight: 700;
+    color: var(--text-deep-charcoal);
+}
+
+.card-info .artist-name {
+    font-size: 0.95rem;
+    color: var(--text-muted-gray);
+    margin-bottom: 12px;
+}
+
+.card-genre-box {
+    margin-bottom: 10px;
+}
+
+/* 💡 장르 뱃지 폰트 크기 대폭 확대 및 깔끔한 오션블루 배색 */
+.bg-purple {
+    background-color: #ebf8ff;
+    color: #2b6cb0;
+    font-size: 14px !important;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 8px;
+    display: inline-block;
+    text-transform: uppercase;
+}
+
+/* 💡 [요청 반영] 확 키우고 완전 선명하게 수정한 발매 연월일 폰트 */
+.release-date-text {
+    font-size: 16px !important;      /* 시원시원한 가독성을 위해 대폭 확대 */
+    color: #1a202c !important;      /* 흐릿한 그레이를 버리고 어두운 딥 차콜 선언 */
+    font-weight: 700 !important;     /* 굵직하게 두께감 부여 */
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* 💡 [요청 반영] 시인성을 극대화한 주황/골드빛 별점 폰트 */
+.rating-text {
+    font-size: 16px !important;      /* 큼직한 폰트 사이즈 */
+    font-weight: 800;
+    color: #dd6b20 !important;       /* 배경색과 겹쳐서 안 보이던 현상 완벽 해결 */
+}
+
+/* 오디오 플레이어 조절 */
+.cyber-audio {
+    width: 100%;
+    height: 32px;
+    margin-top: auto;
+}
+
+.no-preview {
+    background-color: #f7fafc;
+    color: #a0aec0;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 9px 0;
+    text-align: center;
+    margin-top: auto;
+}

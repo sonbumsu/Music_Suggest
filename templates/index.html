@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Music Recommendation Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container" style="max-width: 1140px; padding-bottom: 80px;">
+
+        <header class="main-header text-center">
+            <h1 class="mb-2">AI Music Suggestion</h1>
+        </header>
+
+        <div class="mb-5">
+            <div class="search-box-wrapper">
+                <input type="text" id="searchInput" class="cyber-input"
+                       placeholder="찾고 싶은 노래 제목이나 가수를 입력하세요..." autocomplete="off">
+                <div id="suggestionBox" class="cyber-dropdown"></div>
+            </div>
+        </div>
+
+        {% if song %}
+        <section class="row justify-content-center mb-5">
+            <div class="col-md-8">
+                <div class="target-banner d-flex flex-column flex-sm-row align-items-center gap-4">
+                    <div class="artwork-frame">
+                        <img src="{{ song.artwork_url if song.artwork_url else 'https://via.placeholder.com/150' }}" alt="cover">
+                    </div>
+                    <div class="flex-grow-1 text-center text-sm-start w-100">
+                        <span class="genre-tag mb-2">{{ song.genre.upper() }}</span>
+                        <h2 class="track-title">{{ song.track_name }}</h2>
+                        <h4 class="artist-title">{{ song.artist_name }}</h4>
+                        <div class="track-meta">
+                            발매일:
+                            {% if song.release_date is string and song.release_date|length >= 10 %}
+                                {% set d = song.release_date.split(' ')[0].split('T')[0] %}
+                                {{ d.split('-')[0] }}년 {{ d.split('-')[1] }}월 {{ d.split('-')[2] }}일
+                            {% else %}
+                                {{ song.release_year }}년
+                            {% endif %}
+                            &nbsp;|&nbsp; 평점: ⭐ {{ "%.1f"|format(song.user_rating) }}
+                        </div>
+                        <audio src="{{ song.preview_url }}" controls class="cyber-audio mt-3"></audio>
+                    </div>
+                </div>
+            </div>
+        </section>
+        {% endif %}
+
+        {% if recs %}
+        <section>
+            <h5 class="section-heading mb-4">오늘의 추천 플레이리스트</h5>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4">
+                {% for track in recs %}
+                <div class="col">
+                    <div class="cyber-card h-100" onclick="window.location.href='/?id={{ track.id }}'" style="cursor: pointer;">
+                        <div class="card-artwork mb-3">
+                            <img src="{{ track.img if track.img else 'https://via.placeholder.com/150' }}" alt="cover">
+                        </div>
+                        <div class="card-info d-flex flex-column flex-grow-1">
+                            <h6 class="text-truncate mb-1" title="{{ track.title }}">{{ track.title }}</h6>
+                            <p class="text-truncate artist-name mb-2">{{ track.singer }}</p>
+
+                            <div class="card-genre-box">
+                                <span class="bg-purple">{{ track.genre }}</span>
+                            </div>
+
+                            <div class="release-date-text">
+                                📅
+                                {% if track.date is string and track.date|length >= 10 %}
+                                    {% set r = track.date.split(' ')[0].split('T')[0] %}
+                                    {{ r.split('-')[0] }}년 {{ r.split('-')[1] }}월 {{ r.split('-')[2] }}일
+                                {% else %}
+                                    {{ track.year }}년
+                                {% endif %}
+                            </div>
+
+                            <div class="mb-3">
+                                <span class="rating-text">⭐ {{ "%.1f"|format(track.rating) }}</span>
+                            </div>
+
+                            <audio src="{{ track.mp3 }}" controls class="cyber-audio" onclick="event.stopPropagation();"></audio>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
